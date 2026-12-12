@@ -1,6 +1,6 @@
 # Chimdi Nwawueze — Portfolio
 
-Personal product design portfolio, live at **https://chimmydee.github.io/portfolio/**.
+Personal product design portfolio, live at **https://chimmydee.github.io/Portfolio/**.
 
 Static site (HTML, CSS and a little JavaScript) with no build step needed to host it. Designed in Figma first, then built from that design.
 
@@ -23,4 +23,8 @@ Change the text in `tools/build.mjs`, then run:
 node tools/build.mjs
 ```
 
-Commit and push to `main`; GitHub Pages republishes automatically.
+Commit and push to `main`, then update the `gh-pages` branch, which is the branch GitHub Pages publishes:
+
+```
+git push origin main main:gh-pages
+```

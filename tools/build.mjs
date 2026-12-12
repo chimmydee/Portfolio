@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const sizes = JSON.parse(readFileSync(join(root, 'tools/sizes.json'), 'utf8'));
-const SITE = 'https://chimmydee.github.io/portfolio/';
+const SITE = 'https://chimmydee.github.io/Portfolio/';
 const EMAIL = 'chimdemian@gmail.com';
 const LINKEDIN = 'https://www.linkedin.com/in/chimdi-nwawueze-783690b4/';
 
@@ -416,12 +416,12 @@ ${foot(base)}`;
 mkdirSync(join(root, 'work'), { recursive: true });
 writeFileSync(join(root, 'index.html'), homePage());
 projects.forEach((p, i) => writeFileSync(join(root, 'work', `${p.slug}.html`), casePage(p, i)));
-writeFileSync(join(root, '404.html'), `${head('/portfolio/', { title: 'Page not found — Chimdi Nwawueze', desc: 'This page does not exist.', path: '404.html' })}
+writeFileSync(join(root, '404.html'), `${head('/Portfolio/', { title: 'Page not found — Chimdi Nwawueze', desc: 'This page does not exist.', path: '404.html' })}
 <main id="main" class="wrap case-hero" style="min-height:80vh;align-content:center">
   <span class="mono">404</span>
   <h1 class="display">This page doesn’t exist.</h1>
   <p class="lead">The link may be old or mistyped. Head back to the portfolio to see my work.</p>
-  <div class="ctas"><a class="btn btn--primary" href="/portfolio/">Go to the portfolio ${icon.arrow}</a></div>
+  <div class="ctas"><a class="btn btn--primary" href="/Portfolio/">Go to the portfolio ${icon.arrow}</a></div>
 </main>
 </body></html>
 `);
