@@ -19,9 +19,9 @@ const icon = {
   close: '<svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
   download: '<svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 3V12M5 8.5L9 12.5L13 8.5M3.5 15H14.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
 };
-const img = (base, name, alt, { cls = '', eager = false } = {}) => {
+const img = (base, name, alt, { cls = '', eager = false, v = '' } = {}) => {
   const [w, h] = sizes[`${name}.webp`] || [0, 0];
-  return `<img src="${base}assets/img/${name}.webp" width="${w}" height="${h}" alt="${esc(alt)}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"${cls ? ` class="${cls}"` : ''}>`;
+  return `<img src="${base}assets/img/${name}.webp${v ? `?v=${v}` : ''}" width="${w}" height="${h}" alt="${esc(alt)}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"${cls ? ` class="${cls}"` : ''}>`;
 };
 
 const projects = [
@@ -269,8 +269,8 @@ function homePage() {
       </div>
       <figure class="card portrait" style="margin:0">
         <picture>
-          <source media="(max-width: 760px)" srcset="assets/img/chimdi-portrait-mobile.webp">
-          ${img(base, 'chimdi-portrait', 'Portrait of Chimdi Nwawueze', { eager: true })}
+          <source media="(max-width: 760px)" srcset="assets/img/chimdi-portrait-mobile.webp?v=2">
+          ${img(base, 'chimdi-portrait', 'Portrait of Chimdi Nwawueze', { eager: true, v: 2 })}
         </picture>
         <figcaption class="portrait__cap"><b>Chimdi Demian Nwawueze</b><span>Product Designer · UX Researcher</span></figcaption>
       </figure>
