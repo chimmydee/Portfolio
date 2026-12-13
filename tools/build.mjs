@@ -27,15 +27,27 @@ const img = (base, name, alt, { cls = '', eager = false } = {}) => {
 const projects = [
   { slug: 'mapii', name: 'Mapii', brand: 'var(--mapii)', layout: 'phones', idx: '01',
     badge: 'UX / Project Lead · 2024 — Now', meta: 'Mobile · Admin portal · Website',
-    cardSummary: 'Led product design for an indoor navigation app, its admin portal and website — privacy-first, accessible by default and built for hospitals, campuses and events.',
+    cardSummary: 'Led product design for an indoor navigation app, its admin portal and website — privacy-first, accessible by default, and backed by a survey of 82 people about getting lost in large buildings.',
     cardShots: [['mapii-map-home', 'Mapii map home screen'], ['mapii-navigation', 'Mapii turn-by-turn navigation'], ['mapii-access-help', 'Mapii access and help settings']],
     tags: ['Mobile app', 'Admin portal', 'Website', 'Accessibility', 'Privacy'],
     title: ['Mapii: indoor wayfinding that ', 'feels calm.'],
     summary: 'Mapii helps people find their way inside hospitals, campuses and event venues — scan a sign, see where you are, follow step-by-step directions. I lead product design across the mobile app, the admin portal venues use to map their spaces, and the website.',
-    facts: [['Role', 'UX / Project Lead'], ['Timeline', 'Jan 2024 — Present'], ['Platforms', 'iOS & Android app, admin portal, website'], ['Scope', '36 app screens in light and dark, admin portal, website']],
+    facts: [['Role', 'UX / Project Lead'], ['Timeline', 'Jan 2024 — Present'], ['Platforms', 'iOS & Android app, admin portal, website'], ['Research', 'Survey of 82 people, Apr — May 2026'], ['Scope', '36 app screens in light and dark, admin portal, website']],
     hero: [['mapii-welcome-privacy', 'Mapii welcome screen with privacy promise'], ['mapii-map-home', 'Mapii map home'], ['mapii-navigation', 'Mapii navigation']],
     chapters: [['Context', 'Large indoor spaces are hard to navigate — especially when you’re unwell, in a hurry or somewhere new. Visitors rely on signs and staff, and venue teams have no simple way to publish an indoor map people can actually use.'], ['The challenge', 'How might we help anyone find their way indoors in seconds — without making an account, without being tracked, and in a way that works for people with access needs?']],
-    role: ['Facilitated discovery workshops to define user needs and the product vision', 'Ran usability testing across devices to improve accessibility and navigation clarity', 'Owned the design lifecycle from concept to prototype to delivery', 'Worked closely with developers to keep designs feasible and the experience consistent'],
+    role: ['Facilitated discovery workshops to define user needs and the product vision', 'Wrote and ran a user research survey (82 responses) and analysed the results', 'Ran usability testing across devices to improve accessibility and navigation clarity', 'Owned the design lifecycle from concept to prototype to delivery', 'Worked closely with developers to keep designs feasible and the experience consistent'],
+    research: {
+      intro: 'Before designing more, I wanted to know how people actually experience large buildings. I wrote and ran an online survey in April and May 2026. 82 people responded; I analysed the 80 who agreed to take part and were over 18.',
+      stats: [['91%', 'had struggled to find a department inside a hospital'], ['78%', 'had missed, or nearly missed, an appointment because they got lost'], ['89%', 'said finding their way makes them more anxious before an appointment'], ['90%', 'want indoor navigation that doesn’t track their personal data']],
+      charts: [
+        ['How getting lost made people feel', [['Frustrated', 60], ['Stressed', 55], ['Late for an appointment', 39], ['Anxious', 35], ['Needed help from staff', 35], ['Embarrassed', 22]]],
+        ['Who people think it would help most', [['First-time visitors', 91], ['People with mobility challenges', 68], ['People with anxiety conditions', 68], ['People facing language barriers', 65], ['Older adults', 52], ['People with visual difficulty', 50], ['People living with dementia', 45]]],
+      ],
+      chartNote: 'Share of the 80 respondents. People could pick more than one answer.',
+      themes: ['Signs that were unclear, faded or missing, and buildings or floors that all look alike', 'Going to the wrong floor or department, sometimes twice, before finding the right one', 'Asking staff or strangers for directions, who couldn’t always help', 'Running late for appointments that had taken months to get', 'Departments that had moved during renovations, with no way to find the new spot', 'Getting around while injured, or alongside a wheelchair user, made it much harder'],
+      mapping: [['72% would use QR-code navigation without installing an app, and 95% would at least consider it', 'No sign-up: scan a Mapii sign or type a venue code to start'], ['90% want navigation that doesn’t track them', 'A privacy promise on welcome, a privacy centre and one-tap delete'], ['Two-thirds said it would help people with mobility challenges or anxiety, and 65% said so for people facing language barriers', 'Step-free routes, quiet low-sensory routes and read-aloud languages'], ['35% had needed staff to help them find their way', 'An ‘ask staff for help’ option inside the app']],
+      limit: 'Most respondents (88%) were aged 18–34, so older adults and people with access needs are under-represented. They are the people to test with next.',
+    },
     decisions: [['No sign-up — just scan', 'Start by scanning a Mapii QR sign or typing a venue code, with friendly recovery when a scan isn’t clear or a code isn’t found.'], ['Privacy you can see', 'A privacy promise on welcome, clear choices, a privacy centre showing what’s stored on the phone, and one tap to delete everything.'], ['Access built in', 'Step-free routes, simple directions, text size and contrast, voice and sounds, quiet low-sensory routes, read-aloud languages and ‘ask staff for help’.'], ['One system, three products', 'A shared design system across the app (light and dark), the admin portal and the website, plus a map rendering spec for developers.']],
     phones: [['mapii-map-home', 'Map home'], ['mapii-place-details', 'Place details'], ['mapii-access-help', 'Access and help'], ['mapii-map-home-dark', 'Map home in dark mode'], ['mapii-welcome-privacy', 'Welcome and privacy promise']],
     web: [['mapii-admin-overview', 'Mapii admin portal overview'], ['mapii-website-home', 'Mapii website home page']],
@@ -93,7 +105,7 @@ const projects = [
 
 const roles = [
   ['Jan 2025 — Sep 2025', 'Cliqki Technologies', 'Product Designer (contract) — surveys & trivia', 'Contract · Remote', 'Came back after my first contract ended to design Cliqki’s survey and trivia features. Brands can now build single-question or time-bound quiz games, attach surveys and trivia as add-ons, publish them to the feed and track results in Insights.', 'Feature design · Gamification · Brand tools · Insights', true],
-  ['Jan 2024 — Present', 'Mapii', 'UX / Project Lead', 'Remote · UK', 'Leading product design for an indoor mapping and navigation platform for event organisers and indoor businesses. I facilitate discovery workshops, run usability tests across devices to improve accessibility and navigation clarity, and own the design lifecycle from concept to prototype to delivery, working closely with developers.', 'Discovery workshops · Usability testing · Accessibility · Design systems'],
+  ['Jan 2024 — Present', 'Mapii', 'UX / Project Lead', 'Remote · UK', 'Leading product design for an indoor mapping and navigation platform for event organisers and indoor businesses. I facilitate discovery workshops, ran a survey of 82 people about getting lost in large buildings, run usability tests across devices to improve accessibility and navigation clarity, and own the design lifecycle from concept to prototype to delivery, working closely with developers.', 'Discovery workshops · Usability testing · Accessibility · Design systems'],
   ['Dec 2023 — Nov 2024', 'Veemost Technologies', 'Project Manager / UI-UX Designer', 'Remote', 'Led UI/UX design and delivery of VeeStore, a full-scale e-commerce platform. Mapped user journeys to align business goals with customer needs, standardised design documentation and asset tracking (cutting workflow inefficiencies by 40%) and built QA into design cycles for 95% on-time delivery.', 'E-commerce · Journey mapping · Delivery · QA'],
   ['Dec 2022 — Aug 2024', 'Phenix Solutions', 'User Experience Designer', 'Part-time · Remote, UK', 'Designed client and in-house products for a digital agency: an 8-week redesign of the Concilium Search recruitment website as the sole UI designer, Phenix Solutions’ own website and booking flow, and brand identity work for Opex Solutions.', 'Web redesign · Personas · Forms · Brand identity'],
   ['Jun 2022 — Dec 2024', 'Cliqki Technologies', 'UI/UX Designer', 'Contract · Remote', 'Designed UX for a social platform where people earn rewards for engaging with brand videos, images and ads. Shaped flows that balance engagement, reward clarity and trust, ran behavioural research into motivation and retention, and designed an admin portal for managing users.', 'User flows · Behavioural research · Admin tools · Mobile'],
@@ -362,6 +374,24 @@ function homePage() {
 ${foot(base)}`;
 }
 
+function research(r, brand) {
+  const bars = (title, rows) => `
+        <figure class="rchart">
+          <figcaption class="h4">${esc(title)}</figcaption>
+          <ul>${rows.map(([l, v]) => `<li title="${esc(l)}: ${v}%"><span class="rchart__label">${esc(l)}</span><span class="rchart__track"><span class="rchart__bar" style="width:${v}%"></span></span><span class="rchart__value">${v}%</span></li>`).join('')}</ul>
+        </figure>`;
+  return `<p class="lead">${esc(r.intro)}</p>
+        <div class="rstats">${r.stats.map(([v, l]) => `<div class="card"><span class="h1" style="color:${brand}">${esc(v)}</span><p>${esc(l)}</p></div>`).join('')}</div>
+        <div class="rcharts" style="--brand:${brand}">${r.charts.map(([t, rows]) => bars(t, rows)).join('')}</div>
+        <p class="mono rnote">${esc(r.chartNote)}</p>
+        <h3 class="h3 rhead">What people told me</h3>
+        <p class="muted">Themes from 57 written stories about getting lost in a hospital or other large building.</p>
+        <ul class="points">${r.themes.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+        <h3 class="h3 rhead">How the findings show up in the product</h3>
+        <ol class="rmap">${r.mapping.map(([f, d]) => `<li class="card"><p>${esc(f)}</p><span class="rmap__arrow" aria-hidden="true">${icon.right}</span><p><b>${esc(d)}</b></p></li>`).join('')}</ol>
+        <p class="muted rlimit">${esc(r.limit)}</p>`;
+}
+
 function casePage(p, i) {
   const base = '../';
   const next = projects[(i + 1) % projects.length];
@@ -394,7 +424,7 @@ function casePage(p, i) {
     <dl class="meta">${p.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
   </header>
   <div class="stage stage--cover" style="--brand:${p.brand}"><span class="glow" aria-hidden="true"></span>${cover}</div>
-  <div class="story">${p.chapters.map(([h, b]) => chapter(h, `<p class="lead">${esc(b)}</p>`)).join('')}${chapter('My role', `<ul class="points">${p.role.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>`)}${chapter('Key decisions', '<p class="lead">The calls that shaped the product.</p>')}
+  <div class="story">${p.chapters.map(([h, b]) => chapter(h, `<p class="lead">${esc(b)}</p>`)).join('')}${p.research ? chapter('Research', research(p.research, p.brand)) : ''}${chapter('My role', `<ul class="points">${p.role.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>`)}${chapter('Key decisions', '<p class="lead">The calls that shaped the product.</p>')}
     <div class="decisions">${p.decisions.map(([t, d], j) => `<div class="card decision"><span class="mono">0${j + 1}</span><h3 class="h3">${esc(t)}</h3><p>${esc(d)}</p></div>`).join('')}</div>${chapter('The product', `<p class="lead">${p.phones.length ? 'Swipe through the screens, then scroll inside the web views to see full pages.' : 'Scroll inside each browser window to see the full page.'}</p>`)}
     ${p.phones.length ? `<div>
       <div class="stage" style="--brand:${p.brand}"><span class="glow" aria-hidden="true"></span><div class="carousel" tabindex="0" aria-label="${esc(p.name)} screens, scroll sideways">${p.phones.map(([k, a]) => `<div class="phone">${img(base, k, a)}</div>`).join('')}</div></div>

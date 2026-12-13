@@ -396,3 +396,33 @@ p { margin: 0; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+/* Research chapter (Mapii) */
+.rstats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 32px; }
+.rstats .card { padding: 22px; display: grid; gap: 10px; align-content: start; }
+.rstats p { margin: 0; color: var(--text-2); font-size: 15px; line-height: 1.45; }
+.rcharts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; margin-top: 40px; }
+.rchart { margin: 0; }
+.rchart figcaption { margin-bottom: 16px; }
+.rchart ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.rchart li { display: grid; grid-template-columns: minmax(0, 1fr) 44px; grid-template-areas: "label value" "track track"; gap: 6px 12px; align-items: center; }
+.rchart__label { grid-area: label; font-size: 15px; color: var(--text); }
+.rchart__value { grid-area: value; text-align: right; font-size: 15px; color: var(--text-2); font-variant-numeric: tabular-nums; }
+.rchart__track { grid-area: track; height: 10px; border-radius: 4px; background: var(--elevated); overflow: hidden; }
+.rchart__bar { display: block; height: 100%; border-radius: 4px; background: var(--brand); }
+.rnote { margin-top: 16px; color: var(--text-3); }
+.rhead { margin: 48px 0 8px; }
+.rmap { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 12px; }
+.rmap li { display: grid; grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr); gap: 16px; align-items: center; padding: 20px 22px; }
+.rmap p { margin: 0; color: var(--text-2); font-size: 15px; line-height: 1.5; }
+.rmap b { color: var(--text); font-weight: 500; }
+.rmap__arrow { color: var(--lime); display: grid; place-items: center; }
+.rmap__arrow svg { width: 18px; height: 18px; }
+.rlimit { margin-top: 24px; font-size: 15px; }
+
+@media (max-width: 760px) {
+  .rcharts { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .rstats .card { padding: 18px; }
+  .rmap li { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .rmap__arrow { justify-content: start; transform: rotate(90deg); width: 18px; }
+}
