@@ -23,6 +23,7 @@
   --veestore: #f2b300;
   --phenix: #3d6bc9;
   --tradebuza: #2fa36b;
+  --book: #6b4dff;
   --sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --serif: "Instrument Serif", Georgia, serif;
@@ -425,4 +426,26 @@ p { margin: 0; }
   .rstats .card { padding: 18px; }
   .rmap li { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .rmap__arrow { justify-content: start; transform: rotate(90deg); width: 18px; }
+}
+
+/* Book case study (Everyone Gets In) */
+.pages { position: absolute; inset: 0; display: flex; justify-content: center; align-items: flex-start; padding-top: 7.5%; }
+.bookpage { width: 27%; aspect-ratio: 1000 / 1414; flex: none; border-radius: 6px; overflow: hidden; background: #f5f1e8; box-shadow: 0 30px 60px rgba(0,0,0,.45); transition: transform .45s var(--ease); }
+.bookpage img { width: 100%; height: 100%; object-fit: cover; }
+.pages .bookpage:nth-child(1) { transform: translate(16%, 7%) rotate(-7deg); }
+.pages .bookpage:nth-child(2) { position: relative; z-index: 2; transform: translateY(-2%); }
+.pages .bookpage:nth-child(3) { transform: translate(-16%, 7%) rotate(7deg); }
+.project:hover .pages .bookpage:nth-child(1) { transform: translate(4%, 5%) rotate(-9deg); }
+.project:hover .pages .bookpage:nth-child(2) { transform: translateY(-6%); }
+.project:hover .pages .bookpage:nth-child(3) { transform: translate(-4%, 5%) rotate(9deg); }
+.carousel .bookpage { width: 300px; scroll-snap-align: center; }
+.carousel .bookpage:nth-child(even) { transform: translateY(40px); }
+@media (max-width: 760px) {
+  .pages { padding-top: 0; align-items: center; }
+  .pages .bookpage { width: 44%; }
+  .pages .bookpage:nth-child(3) { display: none; }
+  .pages .bookpage:nth-child(1) { transform: translate(14%, 8%) rotate(-7deg); }
+  .stage--cover .pages .bookpage { width: 46%; }
+  .carousel .bookpage { width: 230px; }
+  .carousel .bookpage:nth-child(even) { transform: none; }
 }

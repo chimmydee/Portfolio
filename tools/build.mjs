@@ -101,6 +101,24 @@ const projects = [
     web: [['concilium-showcase-2', 'Concilium Search job page and insights'], ['phenix-home', 'Phenix Solutions website home page'], ['phenix-booking', 'Phenix Solutions consultation booking flow']],
     impact: 'A cleaner, faster site for candidates and clients, delivered in 8 weeks — and at Phenix, a live company website at phenixsolutions.co.uk.',
     stats: [['8 wks', 'From brief to redesign'], ['1', 'Sole UI designer on the project'], ['3', 'Phenix projects: Concilium, Phenix site, Opex brand']] },
+  { slug: 'everyone-gets-in', name: 'Everyone Gets In', brand: 'var(--book)', layout: 'book', idx: '05',
+    badge: 'Author & designer · 2026', meta: 'Picture book · Accessible PDF · Research',
+    cardSummary: 'Wrote and designed a free picture book about inclusive design, built from my Mapii research and my own story of getting lost in big buildings — comics, plain words and an accessible PDF.',
+    cardShots: [['ego-p05', 'Page 5: Lost from day one'], ['ego-cover', 'Cover of Everyone Gets In'], ['ego-p14', 'Page 14: It’s not you, it’s the design']],
+    tags: ['Picture book', 'Inclusive design', 'Accessibility', 'Visual storytelling', 'UX research'],
+    title: ['Everyone Gets In: a picture book about ', 'inclusive design.'],
+    summary: 'Everyone Gets In is a free illustrated book about why the world works better when it’s built for all of us. I wrote it from my own story of getting lost in UK buildings, my Mapii user research and my health and social care degree, then designed every page to be easy to read.',
+    cta: ['Read it free on Payhip', 'https://payhip.com/b/VIYzS'],
+    facts: [['Role', 'Author, researcher and designer'], ['Published', 'December 2026 · free, pay what you like'], ['Format', '24-page illustrated PDF, tagged for screen readers'], ['Series', 'Designed for Everyone · Picture edition, Book 1']],
+    hero: [['ego-p05', 'Page 5: Lost from day one'], ['ego-cover', 'Cover of Everyone Gets In'], ['ego-p14', 'Page 14: It’s not you, it’s the design']],
+    chapters: [['Context', 'Big buildings are hard to find your way around, and the people who struggle most — someone unwell, new to the country or using a wheelchair — are often the ones a design forgets. Most writing about inclusive design is made for designers, not for the patients, students and carers who live with the results.'], ['The challenge', 'How might I explain inclusive design to anyone in a few minutes, without jargon — and make the book itself something everyone can read?']],
+    role: ['Wrote the stories from my own experience of getting lost on campus and in hospital', 'Turned my Mapii survey results into simple charts and quotes anyone can read', 'Linked inclusive design to the NHS 6Cs from my health and social care degree', 'Art-directed the illustrations (made with AI tools) and laid out all 24 pages', 'Produced a tagged, accessible PDF and published it on Payhip'],
+    decisions: [['Comics first', 'Each story starts as four comic panels, so the point lands before you read a paragraph.'], ['Hyperlegible type', 'Body text is set in Atkinson Hyperlegible, a typeface made to be easy to read with low vision.'], ['Plain words', 'Short sentences and everyday words, so new English speakers and younger readers can follow.'], ['An accessible PDF', 'Headings and reading order are tagged, so screen readers can follow the book.']],
+    phones: [],
+    pages: [['ego-p02', 'Page 2: Hi, I’m Chimdi'], ['ego-p05', 'Page 5: Lost from day one'], ['ego-p06', 'Page 6: The hospital maze'], ['ego-p07', 'Page 7: So I asked people'], ['ego-p08', 'Page 8: What people told me'], ['ego-p14', 'Page 14: It’s not you, it’s the design'], ['ego-p15', 'Page 15: It could be any of us'], ['ego-p18', 'Page 18: The 6Cs, for everyone'], ['ego-p21', 'Page 21: Made for some, used by all']],
+    web: [],
+    impact: 'A free book anyone can read in ten minutes, published on Payhip with pay-what-you-like pricing. It takes the research behind Mapii to people who will never open a design file.',
+    stats: [['24', 'Illustrated pages'], ['4', 'Parts, from my story to small changes'], ['£0+', 'Free, or pay what you like']] },
 ];
 
 const roles = [
@@ -176,10 +194,15 @@ function phones(base, shots, eager = false) {
   return `<div class="phones">${shots.map(([n, a]) => `<div class="phone">${img(base, n, a, { eager })}</div>`).join('')}</div>`;
 }
 
+function bookPages(base, shots, eager = false) {
+  return `<div class="pages">${shots.map(([n, a]) => `<div class="bookpage">${img(base, n, a, { eager })}</div>`).join('')}</div>`;
+}
+
 function card(p) {
   const base = '';
   const visual = p.layout === 'phones'
     ? phones(base, p.cardShots)
+    : p.layout === 'book' ? bookPages(base, p.cardShots)
     : `<div class="browser"><div class="browser__bar"><i></i><i></i><i></i></div>${img(base, p.cardShots[0][0], p.cardShots[0][1])}</div>`;
   return `
       <a class="project" href="work/${p.slug}.html" style="--brand:${p.brand}">
@@ -293,7 +316,7 @@ function homePage() {
     <div class="wrap">
       <div class="section__head">
         <div><span class="mono">Selected work</span><h2 class="h1" id="work-title">Work I’m <span class="serif">proud of</span></h2></div>
-        <p class="lead">Four products from the last four years — each one a real team, real users and real constraints.</p>
+        <p class="lead">Four products from the last four years — each one a real team, real users and real constraints — and a picture book I wrote from my research.</p>
       </div>
       <div class="projects">${projects.map(card).join('')}
       </div>
@@ -397,6 +420,7 @@ function casePage(p, i) {
   const next = projects[(i + 1) % projects.length];
   const cover = p.layout === 'phones'
     ? phones(base, p.hero, true)
+    : p.layout === 'book' ? bookPages(base, p.hero, true)
     : `<div class="browser"><div class="browser__bar"><i></i><i></i><i></i></div><div class="scroller" tabindex="0" aria-label="${esc(p.hero[0][1])}, scrollable">${img(base, p.hero[0][0], p.hero[0][1], { eager: true })}</div></div>`;
   let n = 1;
   const chapter = (h, body) => `
@@ -417,19 +441,24 @@ function casePage(p, i) {
 </nav>
 <main id="main" class="wrap">
   <header class="case-hero">
-    <span class="mono">Case study ${p.idx} / 04</span>
+    <span class="mono">Case study ${p.idx} / ${String(projects.length).padStart(2, '0')}</span>
     <div class="tags">${p.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>
     <h1 class="display">${esc(p.title[0])}<span class="serif">${esc(p.title[1])}</span></h1>
-    <p class="lead">${esc(p.summary)}</p>
+    <p class="lead">${esc(p.summary)}</p>${p.cta ? `
+    <div class="ctas"><a class="btn btn--primary" href="${p.cta[1]}" target="_blank" rel="noopener">${esc(p.cta[0])} ${icon.arrow}</a></div>` : ''}
     <dl class="meta">${p.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
   </header>
   <div class="stage stage--cover" style="--brand:${p.brand}"><span class="glow" aria-hidden="true"></span>${cover}</div>
   <div class="story">${p.chapters.map(([h, b]) => chapter(h, `<p class="lead">${esc(b)}</p>`)).join('')}${p.research ? chapter('Research', research(p.research, p.brand)) : ''}${chapter('My role', `<ul class="points">${p.role.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>`)}${chapter('Key decisions', '<p class="lead">The calls that shaped the product.</p>')}
-    <div class="decisions">${p.decisions.map(([t, d], j) => `<div class="card decision"><span class="mono">0${j + 1}</span><h3 class="h3">${esc(t)}</h3><p>${esc(d)}</p></div>`).join('')}</div>${chapter('The product', `<p class="lead">${p.phones.length ? 'Swipe through the screens, then scroll inside the web views to see full pages.' : 'Scroll inside each browser window to see the full page.'}</p>`)}
+    <div class="decisions">${p.decisions.map(([t, d], j) => `<div class="card decision"><span class="mono">0${j + 1}</span><h3 class="h3">${esc(t)}</h3><p>${esc(d)}</p></div>`).join('')}</div>${chapter(p.pages ? 'The book' : 'The product', `<p class="lead">${p.pages ? 'Swipe through some of the pages.' : p.phones.length ? 'Swipe through the screens, then scroll inside the web views to see full pages.' : 'Scroll inside each browser window to see the full page.'}</p>`)}${p.pages ? `
+    <div>
+      <div class="stage" style="--brand:${p.brand}"><span class="glow" aria-hidden="true"></span><div class="carousel" tabindex="0" aria-label="${esc(p.name)} pages, scroll sideways">${p.pages.map(([k, a]) => `<div class="bookpage">${img(base, k, a)}</div>`).join('')}</div></div>
+      <p class="mono carousel-hint">Swipe for more pages</p>
+    </div>` : ''}
     ${p.phones.length ? `<div>
       <div class="stage" style="--brand:${p.brand}"><span class="glow" aria-hidden="true"></span><div class="carousel" tabindex="0" aria-label="${esc(p.name)} screens, scroll sideways">${p.phones.map(([k, a]) => `<div class="phone">${img(base, k, a)}</div>`).join('')}</div></div>
       <p class="mono carousel-hint">Swipe for more screens</p>
-    </div>` : ''}${browsers}${chapter('Impact', `<p class="lead" style="color:var(--text)">${esc(p.impact)}</p><div class="stats">${p.stats.map(([v, l]) => `<div><span class="h1">${esc(v)}</span><small>${esc(l)}</small></div>`).join('')}</div>`)}
+    </div>` : ''}${browsers}${chapter('Impact', `<p class="lead" style="color:var(--text)">${esc(p.impact)}</p><div class="stats">${p.stats.map(([v, l]) => `<div><span class="h1">${esc(v)}</span><small>${esc(l)}</small></div>`).join('')}</div>${p.cta ? `<div class="ctas" style="margin-top:32px"><a class="btn btn--primary" href="${p.cta[1]}" target="_blank" rel="noopener">${esc(p.cta[0])} ${icon.arrow}</a></div>` : ''}`)}
   </div>
   <a class="card next" href="${next.slug}.html">
     <span><span class="mono">Next case study</span><span class="h1" style="display:block;margin-top:10px">${esc(next.name)}</span></span>
